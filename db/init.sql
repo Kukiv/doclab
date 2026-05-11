@@ -1,0 +1,18 @@
+CREATE TABLE books (
+  id SERIAL PRIMARY KEY,
+  title TEXT NOT NULL,
+  author TEXT NOT NULL,
+  genre TEXT NOT NULL
+);
+
+CREATE TABLE readers (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL
+);
+
+CREATE TABLE loans (
+  id SERIAL PRIMARY KEY,
+  book_id INTEGER NOT NULL REFERENCES books (id) ON DELETE CASCADE,
+  reader_id INTEGER NOT NULL REFERENCES readers (id) ON DELETE CASCADE,
+  CONSTRAINT loans_one_active_per_book UNIQUE (book_id)
+);
